@@ -1,0 +1,9 @@
+# File lokal yang tidak perlu di-upload ke Vercel
+server.js
+data/
+.claude/
+
+# File statis di root sudah digantikan oleh public/
+index.html
+style.css
+script.js

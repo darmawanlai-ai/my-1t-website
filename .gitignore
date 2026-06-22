@@ -1,0 +1,12 @@
+# Data pendaftaran — jangan di-commit ke repo
+data/
+
+# Dependensi (jika kelak ditambahkan)
+node_modules/
+
+# File environment lokal
+.env
+.env.local
+
+# Konfigurasi Claude Code lokal
+.claude/

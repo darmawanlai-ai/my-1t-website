@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workshop Claude Code</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       HERO — judul, info acara, tombol CTA
+  ========================================================== -->
+  <header class="hero">
+    <div class="hero-badge">Event Eksklusif 2026</div>
+    <h1>Workshop Claude Code</h1>
+    <p class="hero-sub">Kuasai AI Coding Agent dari Anthropic — dari nol sampai produktif dalam satu hari</p>
+    <div class="hero-meta">
+      <span>📅 Sabtu, 27 Juli 2026</span>
+      <span>📍 The Kasablanka, Jakarta Selatan</span>
+      <span>🕘 09.00 – 17.00 WIB</span>
+    </div>
+    <a href="#daftar" class="btn-primary hero-cta">Daftar Sekarang →</a>
+  </header>
+
+  <!-- =========================================================
+       ABOUT — deskripsi acara dan tiga kartu keunggulan
+  ========================================================== -->
+  <section class="about">
+    <div class="container">
+      <h2>Tentang Workshop</h2>
+      <p>
+        <strong>Workshop Claude Code</strong> adalah pelatihan intensif satu hari yang dirancang untuk
+        developer, tech enthusiast, dan siapa pun yang ingin memaksimalkan produktivitas mereka
+        menggunakan <em>Claude Code</em> — AI coding agent terbaru dari Anthropic.
+      </p>
+      <p>
+        Dipandu oleh praktisi berpengalaman, kamu akan belajar langsung bagaimana Claude Code dapat
+        membantu menulis, mereview, dan mendebug kode lebih cepat, serta mengotomasi tugas-tugas
+        repetitif dalam workflow sehari-hari.
+      </p>
+
+      <div class="highlights">
+        <div class="highlight-card">
+          <div class="highlight-icon">🚀</div>
+          <h3>Hands-on Practice</h3>
+          <p>Sesi langsung dengan proyek nyata, bukan sekadar teori.</p>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">🤝</div>
+          <h3>Networking</h3>
+          <p>Bertemu komunitas developer dan AI enthusiast se-Indonesia.</p>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">🎓</div>
+          <h3>Sertifikat</h3>
+          <p>Dapatkan sertifikat kelulusan yang diakui industri.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       REGISTER — form pendaftaran + tampilan sukses
+  ========================================================== -->
+  <section class="register" id="daftar">
+    <div class="container">
+      <div class="form-wrapper">
+        <h2>Form Pendaftaran</h2>
+        <p class="form-sub">Isi data di bawah ini untuk mengamankan tiket Anda.</p>
+
+        <!-- Form utama -->
+        <form id="registrationForm" novalidate>
+          <div class="form-group">
+            <label for="nama">Nama Lengkap <span class="required">*</span></label>
+            <input type="text" id="nama" name="nama" placeholder="Contoh: Budi Santoso" required />
+            <span class="error-msg" id="error-nama"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Alamat Email <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="budi@email.com" required />
+            <span class="error-msg" id="error-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="tiket">Jumlah Tiket <span class="required">*</span></label>
+            <select id="tiket" name="tiket" required>
+              <option value="">-- Pilih jumlah --</option>
+              <option value="1">1 Tiket — Rp 299.000</option>
+              <option value="2">2 Tiket — Rp 549.000</option>
+              <option value="3">3 Tiket — Rp 799.000</option>
+              <option value="4">4 Tiket — Rp 999.000</option>
+              <option value="5">5 Tiket — Rp 1.199.000</option>
+            </select>
+            <span class="error-msg" id="error-tiket"></span>
+          </div>
+
+          <!-- Muncul otomatis saat tiket dipilih -->
+          <div class="total-box" id="totalBox" style="display:none">
+            Total pembayaran: <strong id="totalHarga"></strong>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full">🎟️ Beli Tiket</button>
+        </form>
+
+        <!-- E-tiket — tampil setelah form berhasil disubmit -->
+        <div id="etiket" style="display:none">
+
+          <!-- Header tiket -->
+          <div class="tiket-header">
+            <div class="tiket-event-label">E-TIKET RESMI</div>
+            <h3 class="tiket-event-name">Workshop Claude Code</h3>
+            <p class="tiket-event-sub">Sabtu, 27 Juli 2026 · The Kasablanka, Jakarta Selatan</p>
+          </div>
+
+          <!-- Badan tiket: info + QR -->
+          <div class="tiket-body">
+            <div class="tiket-info">
+              <div class="tiket-row">
+                <span class="tiket-label">Nama Peserta</span>
+                <span class="tiket-value" id="tiket-nama"></span>
+              </div>
+              <div class="tiket-row">
+                <span class="tiket-label">Jumlah Tiket</span>
+                <span class="tiket-value" id="tiket-jumlah"></span>
+              </div>
+              <div class="tiket-row">
+                <span class="tiket-label">Total Bayar</span>
+                <span class="tiket-value" id="tiket-total"></span>
+              </div>
+              <div class="tiket-row">
+                <span class="tiket-label">Kode Tiket</span>
+                <span class="tiket-value tiket-kode" id="tiket-kode"></span>
+              </div>
+              <div class="tiket-row">
+                <span class="tiket-label">Status</span>
+                <span class="tiket-value tiket-status">✅ Terkonfirmasi</span>
+              </div>
+            </div>
+
+            <!-- QR code di-generate oleh api.qrserver.com menggunakan kode tiket -->
+            <div class="tiket-qr">
+              <img id="tiket-qr-img" src="" alt="QR Code" />
+              <p class="tiket-qr-label">Scan untuk verifikasi</p>
+            </div>
+          </div>
+
+          <!-- Garis robek dekoratif -->
+          <div class="tiket-tear"></div>
+
+          <!-- Footer tiket -->
+          <div class="tiket-footer">
+            <p>Tunjukkan e-tiket ini (screenshot) saat check-in di lokasi acara.</p>
+            <p>Konfirmasi dikirim ke email Anda dalam beberapa menit.</p>
+          </div>
+
+          <div class="tiket-actions">
+            <button class="btn-outline" onclick="resetForm()">← Daftar Lagi</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer>
+    <p>© 2026 Workshop Claude Code · Dibuat dengan ❤️ untuk komunitas developer Indonesia</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

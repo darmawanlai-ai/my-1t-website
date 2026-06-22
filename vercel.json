@@ -1,0 +1,12 @@
+{
+  "outputDirectory": "public",
+  "functions": {
+    "api/daftar.js": {
+      "runtime": "nodejs20.x"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/daftar", "destination": "/api/daftar" },
+    { "source": "/(.*)",       "destination": "/$1" }
+  ]
+}
